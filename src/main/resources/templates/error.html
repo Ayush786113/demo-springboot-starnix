@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Something Went Wrong</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, rgba(239, 68, 68, 0.18), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 30%),
+                #0b1020;
+            z-index: -1;
+        }
+
+        .error-container {
+            width: 90%;
+            max-width: 720px;
+            text-align: center;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(14px);
+            padding: 60px 40px;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .error-code {
+            font-size: 7rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #f87171, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .error-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .error-message {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: white;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .footer-text {
+            margin-top: 32px;
+            color: #94a3b8;
+            font-size: 0.92rem;
+        }
+
+        @media(max-width: 768px) {
+            .error-code {
+                font-size: 5rem;
+            }
+
+            .error-title {
+                font-size: 1.6rem;
+            }
+
+            .error-container {
+                padding: 45px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="error-container">
+
+    <div class="error-code">Oops!</div>
+
+    <h1 class="error-title">
+        Something Went Wrong
+    </h1>
+
+    <p class="error-message">
+        The application encountered an unexpected error while processing your request.
+        Please try again in a few moments or return to the homepage.
+    </p>
+
+    <div class="actions">
+        <a href="/" class="btn btn-primary">
+            Go to Homepage
+        </a>
+
+        <a href="javascript:location.reload();" class="btn btn-secondary">
+            Retry
+        </a>
+    </div>
+
+    <div class="footer-text">
+        Starnix Cloud • Spring Boot Hosting Demonstration
+    </div>
+
+</div>
+
+</body>
+</html>

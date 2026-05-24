@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starnix Cloud | Spring Boot Demo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.25), transparent 30%),
+                #0b1020;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            padding: 24px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+            padding: 40px 0 80px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+            color: #93c5fd;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #60a5fa, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: white;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .hero-card {
+            flex: 1;
+            min-width: 320px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .terminal {
+            background: #050816;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            padding: 14px 18px;
+            background: #111827;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ef4444; }
+        .yellow { background: #facc15; }
+        .green { background: #22c55e; }
+
+        .terminal-body {
+            padding: 24px;
+            font-family: monospace;
+            color: #d1fae5;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        .terminal-body .command {
+            color: #93c5fd;
+        }
+
+        .terminal-body .success {
+            color: #4ade80;
+        }
+
+        .features {
+            padding: 60px 0 100px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            color: #cbd5e1;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 28px;
+            border-radius: 20px;
+            transition: 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(96,165,250,0.4);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 14px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 30px 0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hero {
+                padding-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">Starnix<span>Cloud</span></div>
+
+            <div class="nav-links">
+                <a href="#">Features</a>
+                <a href="#">Documentation</a>
+                <a href="#">GitHub</a>
+                <a href="#">Deploy</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero">
+
+        <div class="hero-text">
+            <div class="badge">
+                Spring Boot Deployment Demo
+            </div>
+
+            <h1>
+                Deploy Your <span>Spring Boot App</span>
+                with Just a GitHub URL
+            </h1>
+
+            <p>
+                This project demonstrates how effortlessly applications can be hosted
+                on Starnix Cloud. Push your code to GitHub, provide the repository URL,
+                and let Starnix automatically build, deploy, and scale your application
+                in minutes.
+            </p>
+
+            <div class="buttons">
+                <a href="#" class="btn btn-primary">Deploy Now</a>
+                <a href="#" class="btn btn-secondary">View GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+
+                <div class="terminal-body">
+                    <div><span class="command">$</span> Connect GitHub Repository</div>
+                    <div><span class="command">$</span> Detect Spring Boot Project</div>
+                    <div><span class="command">$</span> Build with Maven</div>
+                    <div><span class="command">$</span> Create Production Container</div>
+                    <div><span class="command">$</span> Deploy to Starnix Cloud</div>
+                    <br>
+                    <div class="success">✔ Deployment Successful</div>
+                    <div class="success">✔ HTTPS Enabled</div>
+                    <div class="success">✔ App Live in Seconds</div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Why Starnix Cloud?</h2>
+            <p>
+                Designed for developers who want deployment to be simple, fast, and scalable.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Deployments</h3>
+                <p>
+                    Deploy directly from GitHub repositories without manual server setup
+                    or infrastructure management.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3>Cloud Native</h3>
+                <p>
+                    Automatic containerization and optimized cloud hosting for modern
+                    Java and Spring Boot applications.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure by Default</h3>
+                <p>
+                    SSL, environment isolation, and production-ready networking
+                    configured automatically.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Auto Scaling</h3>
+                <p>
+                    Scale applications effortlessly as traffic grows without changing
+                    deployment workflows.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        © 2026 Starnix Cloud • Spring Boot Hosting Demonstration
+    </div>
+</footer>
+
+</body>
+</html>
